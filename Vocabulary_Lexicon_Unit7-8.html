@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英文複習講義 · Vocabulary Lexicon (Unit 7–8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F6F9;
+    --surface:#FFFFFF;
+    --surface-2:#FBFCFD;
+    --ink:#1B2430;
+    --ink-2:#56616E;
+    --ink-3:#8A93A0;
+    --line:#E4E8EE;
+    --line-strong:#D2D8E0;
+    --focus:#7C8BB5;
+
+    /* theme: ember (Unit 7·1 — industry, coal, steam) */
+    --ember:#B45309; --ember-tint:#FBEFDD; --ember-ring:#F0D9B8;
+    /* theme: glass (Unit 7·2 — glass, light, lenses) */
+    --glass:#0E7490; --glass-tint:#E2F1F6; --glass-ring:#C2E1EA;
+    /* theme: vital (Unit 8·1 — energy, health) */
+    --vital:#2F7D4F; --vital-tint:#E6F2EA; --vital-ring:#C6E2CF;
+    /* theme: frost (Unit 8.2 — winter, vitamin D) */
+    --frost:#4257B2; --frost-tint:#EBEEF9; --frost-ring:#CAD2EE;
+
+    --serif:"Newsreader",Georgia,"Songti TC",serif;
+    --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    --shadow:0 1px 2px rgba(27,36,48,.04),0 6px 20px rgba(27,36,48,.05);
+    --shadow-lift:0 2px 6px rgba(27,36,48,.06),0 16px 36px rgba(27,36,48,.10);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 90% at 100% 0%, #EEF2F7 0%, transparent 55%),
+      radial-gradient(110% 80% at 0% 0%, #F0F3F8 0%, transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .zh-text{font-family:var(--zh);}
+
+  /* ---------- Masthead ---------- */
+  header.masthead{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,246,249,.86);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .mast-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:baseline; gap:12px; flex:1 1 260px; min-width:0;}
+  .brand .glyph{
+    font-family:var(--serif); font-weight:600; font-size:1.5rem; letter-spacing:.01em;
+    color:var(--ink);
+  }
+  .brand .glyph em{font-style:italic; color:var(--ember);}
+  .brand .sub{
+    font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3);
+    white-space:nowrap;
+  }
+  .controls{display:flex; align-items:center; gap:12px; flex:0 1 auto; flex-wrap:wrap;}
+  .search{
+    position:relative; display:flex; align-items:center;
+  }
+  .search svg{position:absolute; left:12px; width:16px; height:16px; color:var(--ink-3); pointer-events:none;}
+  .search input{
+    font-family:var(--sans); font-size:.92rem; color:var(--ink);
+    padding:9px 13px 9px 34px; width:230px; max-width:46vw;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:10px;
+    outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder{color:var(--ink-3);}
+  .search input:focus{border-color:var(--focus); box-shadow:0 0 0 3px rgba(124,139,181,.18);}
+  .kbd{
+    position:absolute; right:9px; font-size:.66rem; color:var(--ink-3);
+    border:1px solid var(--line-strong); border-radius:5px; padding:1px 5px; background:var(--surface-2);
+  }
+  .toggle{
+    display:inline-flex; align-items:center; gap:9px; cursor:pointer; user-select:none;
+    font-size:.84rem; color:var(--ink-2); font-weight:500;
+    padding:8px 12px; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface);
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .toggle:hover{border-color:var(--focus);}
+  .switch{
+    width:34px; height:19px; border-radius:20px; background:var(--line-strong);
+    position:relative; transition:background .18s; flex:none;
+  }
+  .switch::after{
+    content:""; position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:50%;
+    background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:left .18s;
+  }
+  body.test-mode .toggle{background:var(--ember-tint); border-color:var(--ember-ring); color:var(--ember);}
+  body.test-mode .switch{background:var(--ember);}
+  body.test-mode .switch::after{left:17px;}
+
+  /* unit jump-nav */
+  nav.unit-nav{
+    border-top:1px solid var(--line);
+    background:rgba(251,252,253,.7);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:10px 24px;
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+  }
+  .jump{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none; cursor:pointer;
+    font-size:.8rem; font-weight:500; color:var(--ink-2);
+    padding:6px 12px; border-radius:999px; border:1px solid transparent;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .jump:hover{background:var(--surface); border-color:var(--line);}
+  .jump .dot{width:8px; height:8px; border-radius:50%; flex:none;}
+  .jump .ct{font-size:.72rem; color:var(--ink-3);}
+
+  /* ---------- Layout ---------- */
+  main{max-width:1180px; margin:0 auto; padding:0 24px 80px;}
+
+  /* hero */
+  .hero{padding:48px 0 30px;}
+  .hero .eyebrow{
+    font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3);
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:500; letter-spacing:-.01em;
+    font-size:clamp(2rem,4.4vw,3.1rem); line-height:1.08; margin:0 0 6px;
+  }
+  .hero h1 .zh-text{font-weight:500;}
+  .hero h1 em{font-style:italic; color:var(--ink-2);}
+  .hero p.lede{
+    font-family:var(--zh); font-size:1.02rem; color:var(--ink-2); max-width:60ch; margin:16px 0 0;
+    line-height:1.8;
+  }
+  .hero .total{
+    display:inline-flex; align-items:baseline; gap:8px; margin-top:22px;
+    font-size:.86rem; color:var(--ink-3);
+  }
+  .hero .total b{font-family:var(--serif); font-size:1.5rem; color:var(--ink); font-weight:600;}
+
+  .toc{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px;
+  }
+  .toc a{
+    text-decoration:none; color:inherit; background:var(--surface); cursor:pointer;
+    border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px;
+    display:block; position:relative; overflow:hidden; box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+  }
+  .toc a:hover{transform:translateY(-3px); box-shadow:var(--shadow-lift);}
+  .toc a::before{content:""; position:absolute; inset:0 auto 0 0; width:4px;}
+  .toc a .tag{
+    font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:600;
+  }
+  .toc a .nm{font-family:var(--serif); font-size:1.18rem; font-weight:500; margin:8px 0 4px; line-height:1.2;}
+  .toc a .zhname{font-family:var(--zh); font-size:.86rem; color:var(--ink-2);}
+  .toc a .cnt{margin-top:12px; font-size:.78rem; color:var(--ink-3);}
+  .toc a .cnt b{color:var(--ink); font-weight:600;}
+  .toc a.ember::before{background:var(--ember);} .toc a.ember .tag{color:var(--ember);}
+  .toc a.glass::before{background:var(--glass);} .toc a.glass .tag{color:var(--glass);}
+  .toc a.vital::before{background:var(--vital);} .toc a.vital .tag{color:var(--vital);}
+  .toc a.frost::before{background:var(--frost);} .toc a.frost .tag{color:var(--frost);}
+
+  /* tip strip */
+  .tip{
+    margin-top:26px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    font-family:var(--zh); font-size:.86rem; color:var(--ink-2);
+    background:var(--surface); border:1px dashed var(--line-strong); border-radius:12px; padding:13px 16px;
+  }
+  .tip .pin{
+    font-family:var(--sans); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ember); background:var(--ember-tint); border-radius:6px; padding:3px 8px; font-weight:700; flex:none;
+  }
+
+  /* ---------- Unit sections ---------- */
+  section.unit{padding-top:56px; scroll-margin-top:118px;}
+  .unit-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    padding-bottom:18px; border-bottom:2px solid var(--line);}
+  .unit-head .left{min-width:0;}
+  .unit-eyebrow{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin-bottom:10px;
+  }
+  .unit-eyebrow .dot{width:9px; height:9px; border-radius:50%; flex:none;}
+  .unit-head h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,3.4vw,2.5rem);
+    line-height:1.1; margin:0; letter-spacing:-.01em;}
+  .unit-head h2 .zhname{display:block; font-family:var(--zh); font-size:1rem; color:var(--ink-2); font-weight:500; margin-top:8px;}
+  .unit-head .ctbadge{
+    font-size:.78rem; color:var(--ink-3); white-space:nowrap; padding-bottom:4px;
+  }
+  .unit-head .ctbadge b{font-family:var(--serif); font-size:1.3rem; color:var(--ink); font-weight:600;}
+  .unit-intro{font-family:var(--zh); color:var(--ink-2); max-width:66ch; margin:18px 0 0; line-height:1.8; font-size:.96rem;}
+
+  /* group */
+  .group{margin-top:34px;}
+  .group-label{
+    display:flex; align-items:center; gap:12px; margin-bottom:16px;
+  }
+  .group-label .gn{
+    font-size:.82rem; font-weight:700; letter-spacing:.04em; color:var(--ink); text-transform:none;
+  }
+  .group-label .line{height:1px; background:var(--line); flex:1;}
+  .group-label .gc{font-size:.72rem; color:var(--ink-3);}
+
+  .grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+  }
+
+  /* entry card */
+  .card{
+    position:relative; background:var(--surface); border:1px solid var(--line);
+    border-radius:13px; padding:16px 17px 16px 19px; box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s;
+    overflow:hidden;
+  }
+  .card::before{content:""; position:absolute; top:0; bottom:0; left:0; width:4px;}
+  .card:hover{transform:translateY(-2px); box-shadow:var(--shadow-lift);}
+  .card .top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .card .w{font-family:var(--serif); font-size:1.18rem; font-weight:500; color:var(--ink); line-height:1.25;}
+  .card .pos{
+    font-family:var(--sans); font-size:.66rem; letter-spacing:.04em; font-weight:600;
+    padding:2px 7px; border-radius:6px; text-transform:lowercase; white-space:nowrap;
+    transform:translateY(-1px);
+  }
+  .card .en{font-size:.9rem; color:var(--ink-2); margin-top:9px; line-height:1.5;}
+  .card .eg{
+    margin-top:11px; padding-left:11px; border-left:2px solid var(--line-strong);
+    line-height:1.5;
+  }
+  .card .eg .eg-tag{
+    font-family:var(--sans); font-style:italic; font-size:.66rem; font-weight:700;
+    letter-spacing:.04em; color:var(--ink-3); margin-right:6px; text-transform:lowercase;
+  }
+  .card .eg .eg-txt{
+    font-family:var(--serif); font-style:italic; font-size:.92rem; color:var(--ink-2);
+  }
+  .card .eg .eg-txt b{font-style:italic; font-weight:600;}
+  .card .eg .eg-zh{
+    display:block; font-family:var(--zh); font-size:.84rem; color:var(--ink-3);
+    margin-top:5px; line-height:1.65; transition:filter .2s ease;
+  }
+  .card .tb{
+    margin-top:11px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; line-height:1.5;
+  }
+  .card .tb .tb-tag{
+    font-family:var(--sans); font-size:.62rem; font-weight:700; letter-spacing:.06em;
+    padding:2px 7px; border-radius:5px; flex:none;
+  }
+  .card .tb .tb-q{font-family:var(--sans); font-size:.84rem; color:var(--ink-2);}
+  .card .tb .tb-q b{font-weight:700;}
+  .card .zh{
+    font-family:var(--zh); font-size:.95rem; color:var(--ink); margin-top:11px;
+    padding-top:10px; border-top:1px solid var(--line);
+    display:flex; align-items:center; gap:8px;
+    transition:filter .2s ease;
+  }
+  .card .zh .mark{font-weight:700; font-size:.9rem; flex:none;}
+
+  /* theme tints per card */
+  .card.ember::before{background:var(--ember);}
+  .card.ember .pos{background:var(--ember-tint); color:var(--ember);}
+  .card.ember .zh .mark{color:var(--ember);}
+  .card.ember:hover{border-color:var(--ember-ring);}
+  .card.ember .eg{border-left-color:var(--ember-ring);}
+  .card.ember .eg .eg-txt b{color:var(--ember);}
+  .card.ember .tb .tb-tag{background:var(--ember-tint); color:var(--ember);}
+  .card.ember .tb .tb-q b{color:var(--ember);}
+  .card.glass::before{background:var(--glass);}
+  .card.glass .pos{background:var(--glass-tint); color:var(--glass);}
+  .card.glass .zh .mark{color:var(--glass);}
+  .card.glass:hover{border-color:var(--glass-ring);}
+  .card.glass .eg{border-left-color:var(--glass-ring);}
+  .card.glass .eg .eg-txt b{color:var(--glass);}
+  .card.glass .tb .tb-tag{background:var(--glass-tint); color:var(--glass);}
+  .card.glass .tb .tb-q b{color:var(--glass);}
+  .card.vital::before{background:var(--vital);}
+  .card.vital .pos{background:var(--vital-tint); color:var(--vital);}
+  .card.vital .zh .mark{color:var(--vital);}
+  .card.vital:hover{border-color:var(--vital-ring);}
+  .card.vital .eg{border-left-color:var(--vital-ring);}
+  .card.vital .eg .eg-txt b{color:var(--vital);}
+  .card.vital .tb .tb-tag{background:var(--vital-tint); color:var(--vital);}
+  .card.vital .tb .tb-q b{color:var(--vital);}
+  .card.frost::before{background:var(--frost);}
+  .card.frost .pos{background:var(--frost-tint); color:var(--frost);}
+  .card.frost .zh .mark{color:var(--frost);}
+  .card.frost:hover{border-color:var(--frost-ring);}
+  .card.frost .eg{border-left-color:var(--frost-ring);}
+  .card.frost .eg .eg-txt b{color:var(--frost);}
+  .card.frost .tb .tb-tag{background:var(--frost-tint); color:var(--frost);}
+  .card.frost .tb .tb-q b{color:var(--frost);}
+
+  /* test mode: veil chinese, click to peek */
+  body.test-mode .card{cursor:pointer;}
+  body.test-mode .card .zh{filter:blur(6.5px); opacity:.85;}
+  body.test-mode .card.revealed .zh{filter:none; opacity:1;}
+  body.test-mode .card .eg-zh{filter:blur(5px); opacity:.8;}
+  body.test-mode .card.revealed .eg-zh{filter:none; opacity:1;}
+  body.test-mode .card .zh::after{
+    content:"點按顯示"; font-family:var(--zh); font-size:.74rem; color:var(--ink-3);
+    margin-left:auto; filter:none !important; letter-spacing:.02em;
+  }
+  body.test-mode .card.revealed .zh::after{content:"";}
+
+  /* search no-results */
+  .empty{
+    display:none; text-align:center; padding:70px 20px; color:var(--ink-3);
+  }
+  .empty.show{display:block;}
+  .empty .big{font-family:var(--serif); font-size:1.5rem; color:var(--ink-2); margin-bottom:6px; font-style:italic;}
+  .empty .sm{font-family:var(--zh); font-size:.9rem;}
+
+  /* ---------- Pitfalls panel ---------- */
+  .pitfalls{
+    margin-top:36px; background:var(--surface); border:1px solid var(--line);
+    border-radius:16px; padding:26px 26px 24px; box-shadow:var(--shadow);
+  }
+  .pitfalls .ph{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .pitfalls .ph .badge{
+    font-family:var(--sans); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700;
+    color:var(--glass); background:var(--glass-tint); padding:4px 9px; border-radius:7px;
+  }
+  .pitfalls h3{font-family:var(--serif); font-weight:500; font-size:1.5rem; margin:0;}
+  .pitfalls .psub{font-family:var(--zh); color:var(--ink-2); font-size:.92rem; margin:4px 0 22px; line-height:1.7;}
+  .pit-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .pit{
+    border:1px solid var(--line); border-radius:12px; padding:16px 17px; background:var(--surface-2);
+  }
+  .pit .pt{font-family:var(--serif); font-size:1.06rem; font-weight:500; margin-bottom:4px;}
+  .pit .pd{font-family:var(--zh); font-size:.86rem; color:var(--ink-2); margin-bottom:12px; line-height:1.65;}
+  .pit .ex{display:flex; gap:9px; align-items:flex-start; font-size:.86rem; margin-top:7px; line-height:1.5;}
+  .pit .ex .lab{
+    font-size:.7rem; font-weight:700; padding:2px 6px; border-radius:5px; flex:none; margin-top:1px; letter-spacing:.02em;
+  }
+  .pit .ex.bad .lab{color:#B42318; background:#FBE7E4;}
+  .pit .ex.good .lab{color:var(--vital); background:var(--vital-tint);}
+  .pit .ex .sent{color:var(--ink);}
+  .pit .ex .sent.muted{color:var(--ink-3);}
+  .checklist{
+    margin-top:16px; padding-top:16px; border-top:1px dashed var(--line-strong);
+    font-family:var(--zh); font-size:.86rem; color:var(--ink-2); line-height:1.8;
+  }
+  .checklist b{font-family:var(--sans); color:var(--ink); font-style:italic;}
+
+  /* ---------- footer ---------- */
+  footer{
+    max-width:1180px; margin:60px auto 0; padding:26px 24px 0; border-top:1px solid var(--line);
+    color:var(--ink-3); font-size:.82rem; font-family:var(--zh); line-height:1.8;
+    display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  footer .r{text-align:right;}
+  footer .mono{font-family:var(--sans);}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(14px);}
+  .reveal.in{opacity:1; transform:none; transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1);}
+
+  /* responsive */
+  @media (max-width:900px){
+    .grid,.pit-grid{grid-template-columns:repeat(2,1fr);}
+    .toc{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .mast-inner{padding:12px 16px;}
+    .nav-inner,main{padding-left:16px; padding-right:16px;}
+    .grid,.pit-grid{grid-template-columns:1fr;}
+    .search input{width:170px;}
+    .kbd{display:none;}
+    .brand .sub{display:none;}
+    footer{flex-direction:column;} footer .r{text-align:left;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none;}
+    *{transition:none !important;}
+  }
+  :focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:4px;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="brand">
+      <span class="glyph">The&nbsp;<em>Lexicon</em></span>
+      <span class="sub">Unit 7 – 8 · Vocabulary Review</span>
+    </div>
+    <div class="controls">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="搜尋單字 / 中文 / 定義…" autocomplete="off" aria-label="搜尋單字">
+        <span class="kbd">/</span>
+      </div>
+      <div class="toggle" id="testToggle" role="switch" aria-checked="false" tabindex="0">
+        <span class="switch"></span><span>測驗模式</span>
+      </div>
+    </div>
+  </div>
+  <nav class="unit-nav">
+    <div class="nav-inner" id="navInner"></div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">English Vocabulary Handout · 複習講義</div>
+    <h1><span class="zh-text">四篇課文，</span><em>one lexicon.</em></h1>
+    <p class="lede">把 Unit 7 與 Unit 8 四篇課文的所有單字與片語整理成一份可查、可背的雙語講義。每個字附上詞性、英文定義、例句與繁體中文解釋，並以顏色區分四篇主題。打開右上角的<strong>「測驗模式」</strong>即可遮住中文,逐字自我測驗。</p>
+    <div class="total"><b id="totalCount">0</b><span>個單字與片語 · across four readings</span></div>
+
+    <div class="toc" id="toc"></div>
+
+    <div class="tip">
+      <span class="pin">使用方式</span>
+      <span class="zh-text">① 直接用上方搜尋框找字(支援中英文)　② 開「測驗模式」遮住中文,<b>點按任一張卡片</b>即可翻開答案　③ 點下方主題卡可快速跳到該篇。</span>
+    </div>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="empty" id="empty">
+    <div class="big">No matches</div>
+    <div class="sm zh-text">找不到符合的單字,換個關鍵字試試。</div>
+  </div>
+</main>
+
+<footer>
+  <div>
+    <div>英文複習講義 · 依據你提供的四篇課文整理</div>
+    <div class="mono">U7 R1 First Industrial Revolution · U7 R2 Glass · U8 R1 Boost Your Energy · U8 R2 Winter Tiredness</div>
+  </div>
+  <div class="r">
+    <div>單檔 HTML,可離線開啟並列印</div>
+    <div class="mono">Built as a self-study reference · light theme</div>
+  </div>
+</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const DATA = [
+{
+  key:"u7a1", theme:"ember",
+  unit:"Unit 7 · Article 1",
+  title:"The First Industrial Revolution",
+  zhTitle:"第一次工業革命",
+  intro:"煤炭與蒸汽機作為根本性的能源突破,如何讓英國掙脫馬爾薩斯體制的土地與人力限制,並透過火車與輪船把全世界整合進同一個「全球分工」的生產網絡。",
+  groups:[
+    { label:"Defining the Revolution · 定義這場革命", items:[
+      {w:"industrial revolution", pos:"n.", en:"A period of major industrialization that began in the late 1700s.", zh:"工業革命", ex:"The <b>Industrial Revolution</b> turned Britain from a rural society into a nation of factories and railways.", exZh:"工業革命把英國從農業社會轉變為工廠與鐵路的國度。"},
+      {w:"generic term", pos:"n.", en:"A general name or category; not specific to one thing.", zh:"通用術語 / 總稱", ex:"“Soda” is a <b>generic term</b> that can refer to many different fizzy drinks.", exZh:"「汽水」是個通稱,可以指很多種不同的碳酸飲料。"},
+      {w:"emergence", pos:"n.", en:"The process of coming into being or becoming visible.", zh:"出現 / 興起", ex:"The <b>emergence</b> of steam power changed the course of economic history.", exZh:"蒸汽動力的出現改變了經濟史的走向。"},
+      {w:"transition", pos:"n.", en:"The process of changing from one state or condition to another.", zh:"過渡 / 轉變", ex:"Britain’s <b>transition</b> from an agricultural to an industrial economy took nearly a century.", exZh:"英國從農業經濟過渡到工業經濟,花了將近一個世紀。", tb:"the <b>transition</b> from a preindustrial to an industrial society"},
+      {w:"pervasive", pos:"adj.", en:"Spreading widely throughout an area or a group of people.", zh:"遍及的 / 無處不在的", ex:"By 1850, the influence of the factory system had become <b>pervasive</b> across the country.", exZh:"到了 1850 年,工廠制度的影響已遍及全國。"},
+      {w:"per capita income", pos:"n.", en:"The average amount of money earned per person in a nation.", zh:"人均收入", ex:"As industry grew, <b>per capita income</b> in Britain rose to levels never seen before.", exZh:"隨著工業成長,英國的人均收入升到前所未見的水準。"},
+      {w:"industrialization", pos:"n.", en:"The development of industries in a country or region on a wide scale.", zh:"工業化", ex:"Rapid <b>industrialization</b> drew millions of workers from the countryside into the cities.", exZh:"快速的工業化把數百萬工人從鄉村吸引到城市。"},
+      {w:"prominent", pos:"adj.", en:"Important, famous, or particularly noticeable.", zh:"顯著的 / 重要的", ex:"James Watt is one of the most <b>prominent</b> figures of the early industrial age.", exZh:"瓦特是工業時代早期最重要的人物之一。"},
+      {w:"encompassing", pos:"adj.", en:"Surrounding or including many different things or parts.", zh:"包含 / 跨越", ex:"It was a sweeping change <b>encompassing</b> energy, transport, and manufacturing.", exZh:"這是一場橫跨能源、運輸與製造業的全面變革。", tb:"<b>encompassing</b> various regions in western Europe"},
+      {w:"motorization", pos:"n.", en:"The process of equipping something with motor vehicles or power.", zh:"機動化 / 動力化", ex:"The third wave of industry brought the <b>motorization</b> of transport with cars and trucks.", exZh:"工業的第三波帶來了運輸的機動化,出現了汽車與卡車。"},
+    ]},
+    { label:"The Malthusian Constraint · 馬爾薩斯的限制", items:[
+      {w:"be subject to", pos:"phr.", en:"Under the influence, control, or necessity of something.", zh:"受限於", ex:"Before coal, economic growth <b>was subject to</b> the strict limits of available farmland.", exZh:"在煤炭出現前,經濟成長受限於可用農地的嚴格限制。"},
+      {w:"Malthusian economy", pos:"n.", en:"A system where population growth outpaces food supply, leading to poverty.", zh:"馬爾薩斯經濟體制", ex:"In a <b>Malthusian economy</b>, any rise in population was quickly checked by a shortage of food.", exZh:"在馬爾薩斯經濟體制下,人口一增加,很快就會被糧食短缺抑制。"},
+      {w:"constraint", pos:"n.", en:"A limitation or restriction on something.", zh:"約束 / 限制", ex:"The lack of cheap energy was the main <b>constraint</b> on pre-industrial growth.", exZh:"缺乏廉價能源是工業化前經濟成長的主要限制。"},
+      {w:"provision", pos:"n.", en:"The act of providing something.", zh:"提供 / 供給 / 準備", ex:"The steam engine allowed the <b>provision</b> of power on a massive new scale.", exZh:"蒸汽機讓動力的供給達到全新的龐大規模。", tb:"the <b>provision</b> of the basic needs of the population"},
+      {w:"first and foremost", pos:"phr.", en:"Most importantly; more than anything else.", zh:"首先與最重要的", ex:"<b>First and foremost</b>, the revolution depended on a cheap and abundant supply of coal.", exZh:"首先也最重要的是,這場革命仰賴廉價且充足的煤炭供應。"},
+      {w:"fundamental", pos:"adj.", en:"Forming a necessary base or core; of central importance.", zh:"根本的 / 基礎的", ex:"Coal brought about a <b>fundamental</b> change in how societies produced energy.", exZh:"煤炭帶來了社會生產能源方式的根本改變。", tb:"<b>fundamental</b> changes in the quantities and the characteristics of the energy"},
+      {w:"phenomenal", pos:"adj.", en:"Very remarkable; extraordinary.", zh:"驚人的 / 非凡的", ex:"The <b>phenomenal</b> growth in output during this period astonished observers.", exZh:"這段時期產量的驚人成長令觀察者震驚。"},
+      {w:"fossil fuel", pos:"n.", en:"Natural fuels such as coal or gas, formed from the remains of living organisms.", zh:"化石燃料", ex:"Coal was the first <b>fossil fuel</b> to power machines on an industrial scale.", exZh:"煤是第一種用於工業規模、驅動機器的化石燃料。"},
+      {w:"consumption", pos:"n.", en:"The action of using up a resource.", zh:"消耗量 / 消費", ex:"The <b>consumption</b> of coal soared as more and more factories opened.", exZh:"隨著愈來愈多工廠開張,煤的消耗量急遽上升。"},
+      {w:"sustainable", pos:"adj.", en:"Able to be maintained at a level without depleting resources.", zh:"永續的 / 可持續的", ex:"Wood was not a <b>sustainable</b> source of energy for a rapidly growing economy.", exZh:"對快速成長的經濟而言,木材並不是可持續的能源。"},
+    ]},
+    { label:"Coal, Minerals & Power · 煤、礦物與動力", items:[
+      {w:"massive availability", pos:"n.", en:"The state of being obtainable in very large quantities.", zh:"大規模的供應", ex:"The <b>massive availability</b> of coal in Britain gave it a decisive advantage.", exZh:"英國煤炭的大規模供應給了它決定性的優勢。"},
+      {w:"quintessential", pos:"adj.", en:"Representing the most perfect or typical example of a class.", zh:"最典型的 / 精華的", ex:"Iron and steel were the <b>quintessential</b> materials of the industrial age.", exZh:"鋼鐵是工業時代最具代表性的材料。"},
+      {w:"energy intensive", pos:"adj.", en:"Requiring a large amount of energy to produce or process.", zh:"能源密集型的", ex:"Producing pig iron is an <b>energy intensive</b> process that uses huge amounts of fuel.", exZh:"煉製生鐵是一個需要消耗大量燃料的能源密集型過程。"},
+      {w:"pig iron", pos:"n.", en:"Crude iron as first obtained from a smelting furnace.", zh:"生鐵", ex:"The furnace turned raw ore into <b>pig iron</b>, the first stage of making steel.", exZh:"熔爐把礦石煉成生鐵,這是製鋼的第一個階段。"},
+      {w:"artificial fertilizers", pos:"n.", en:"Man-made chemical substances added to soil to increase its fertility.", zh:"人工肥料", ex:"<b>Artificial fertilizers</b> let farmers grow far more food on the same land.", exZh:"人工肥料讓農民在同一塊土地上種出多得多的糧食。"},
+      {w:"window of opportunities", pos:"n.", en:"A favorable period of time that allows for progress or success.", zh:"機會之窗", ex:"Cheap coal opened a <b>window of opportunities</b> for new kinds of machinery.", exZh:"廉價的煤炭為各種新型機械打開了一扇機會之窗。"},
+      {w:"fundamental breakthrough", pos:"n.", en:"A major, foundational development that changes the course of a field.", zh:"根本性突破", ex:"The steam engine was a <b>fundamental breakthrough</b> in the history of energy.", exZh:"蒸汽機是能源史上的一次根本性突破。", tb:"a <b>fundamental breakthrough</b> in the history of energy"},
+      {w:"stationary", pos:"adj.", en:"Not moving; fixed in one place (e.g. a factory steam engine).", zh:"固定式的", ex:"A <b>stationary</b> steam engine sat in the factory and drove all of its machines.", exZh:"固定式蒸汽機安置在工廠裡,驅動廠內所有機器。"},
+      {w:"equivalent to", pos:"phr.", en:"Equal in value, amount, function, or meaning.", zh:"等同於", ex:"By 1900, British steam power was <b>equivalent to</b> the labour of millions of men.", exZh:"到了 1900 年,英國的蒸汽動力等同於數百萬人的勞力。"},
+      {w:"concentrated", pos:"adj.", en:"Gathered or focused in a single place or on a single object.", zh:"集中的", ex:"Steam allowed power to be used in a highly <b>concentrated</b> way at a single site.", exZh:"蒸汽讓動力得以在單一地點高度集中地使用。"},
+      {w:"unimaginable", pos:"adj.", en:"Difficult or impossible to imagine; beyond belief.", zh:"難以想像的", ex:"Such levels of energy were <b>unimaginable</b> in earlier, land-based economies.", exZh:"這樣的能源水準,在過去以土地為本的經濟中是難以想像的。"},
+    ]},
+    { label:"Transport & Global Division of Labor · 運輸與全球分工", items:[
+      {w:"beyond recognition", pos:"phr.", en:"Changed so much that it is no longer identifiable as before.", zh:"改頭換面 / 無法辨認", ex:"Railways and steamships changed transport <b>beyond recognition</b>.", exZh:"鐵路與輪船把運輸改變得面目全非。"},
+      {w:"division of labor", pos:"n.", en:"The separation of tasks so that participants may specialize.", zh:"分工", ex:"A global <b>division of labor</b> let some countries make goods while others supplied materials.", exZh:"全球分工讓某些國家製造商品,其他國家則供應原料。"},
+      {w:"evolved", pos:"v.", en:"Developed gradually, especially from a simple to a complex form.", zh:"演進 / 發展", ex:"The simple workshop slowly <b>evolved</b> into the large modern factory.", exZh:"簡單的工坊慢慢演進成大型的現代工廠。"},
+      {w:"foodstuffs", pos:"n.", en:"Items of food, especially those used as raw materials.", zh:"糧食 / 食品", ex:"Non-industrial nations exported <b>foodstuffs</b> to feed the workers of industrial cities.", exZh:"非工業國家輸出糧食,供養工業城市的工人。"},
+      {w:"raw materials", pos:"n.", en:"The basic material from which a product is made.", zh:"原料", ex:"Britain imported <b>raw materials</b> such as cotton and turned them into finished goods.", exZh:"英國進口棉花等原料,再把它們加工成製成品。"},
+    ]},
+    { label:"Factories & Modes of Production · 工廠與生產模式", items:[
+      {w:"bound to", pos:"phr.", en:"Certain or extremely likely to happen.", zh:"必然的 / 注定的", ex:"With such efficient machines, the rest of the economy was <b>bound to</b> change.", exZh:"有了如此高效的機器,經濟的其他部門必然會跟著改變。"},
+      {w:"organization of production", pos:"n.", en:"The way resources and labor are arranged to create goods.", zh:"生產組織", ex:"The factory introduced a completely new <b>organization of production</b>.", exZh:"工廠帶來了一種全新的生產組織方式。"},
+      {w:"centralized", pos:"adj.", en:"Concentrated in one place or under a single control.", zh:"集中的 / 統一管理的", ex:"Work became <b>centralized</b> in factories instead of being done in scattered homes.", exZh:"工作變得集中在工廠裡,而不再分散於各個家庭完成。"},
+      {w:"mode of production", pos:"n.", en:"The specific way that a society organizes its economic activity.", zh:"生產模式", ex:"The industrial <b>mode of production</b> replaced older, manual ways of working.", exZh:"工業的生產模式取代了較舊的手工作業方式。"},
+      {w:"quantitative terms", pos:"phr.", en:"Relating to the measurement of quantity — numbers and statistics.", zh:"就數量而言", ex:"In <b>quantitative terms</b>, factory output dwarfed anything that came before.", exZh:"就數量而言,工廠的產出遠遠超過以往的一切。"},
+      {w:"consequential", pos:"adj.", en:"Significant; having important or lasting effects.", zh:"重大的 / 具影響力的", ex:"The steam engine proved <b>consequential</b> for every sector of the economy.", exZh:"蒸汽機對經濟的每一個部門都影響深遠。"},
+      {w:"triggered", pos:"v.", en:"Caused an event or situation to happen or exist.", zh:"觸發 / 引起", ex:"Industrialization <b>triggered</b> a massive movement of people into the cities.", exZh:"工業化引發了人口大規模湧入城市。"},
+      {w:"increasing returns", pos:"n.", en:"When an increase in inputs leads to a larger proportional increase in output.", zh:"報酬遞增", ex:"The economy entered a cycle of <b>increasing returns</b>, growing more efficient as it expanded.", exZh:"經濟進入了報酬遞增的循環,愈擴張就愈有效率。"},
+      {w:"exception vs. rule", pos:"phr.", en:"A shift from something being rare to being the normal standard.", zh:"從例外變成常態", ex:"Steady growth changed from being the <b>exception</b> to becoming the <b>rule</b>.", exZh:"穩定成長從原本的例外,變成了常態。"},
+      {w:"urbanization", pos:"n.", en:"People moving from the country to cities; an area becoming more city-like.", zh:"都市化", ex:"<b>Urbanization</b> accelerated as workers left farms for factory towns.", exZh:"隨著工人離開農場前往工廠城鎮,都市化加速進行。"},
+      {w:"occupational structure", pos:"n.", en:"The distribution of people across different types of jobs or industries.", zh:"職業結構", ex:"The <b>occupational structure</b> shifted from farming toward industry and services.", exZh:"職業結構從農業轉向工業與服務業。"},
+      {w:"relative weight", pos:"n.", en:"The importance or proportion of one part compared to the whole.", zh:"相對比重", ex:"The <b>relative weight</b> of agriculture in the economy steadily declined.", exZh:"農業在經濟中的相對比重穩定下降。"},
+      {w:"impact", pos:"n.", en:"A powerful effect that something has on a situation, process, or person.", zh:"影響 / 衝擊", ex:"The steam engine had an enormous <b>impact</b> on every part of the economy.", exZh:"蒸汽機對經濟的每一個部分都產生了巨大的影響。", tb:"The <b>impact</b> would be enormous."},
+      {w:"sector", pos:"n.", en:"A distinct part or branch of a nation’s economy or society.", zh:"部門 / 產業領域", ex:"Changes in the transport <b>sector</b> soon affected the whole economy.", exZh:"運輸部門的變化很快就影響了整個經濟。", tb:"the rest of the manufacturing <b>sector</b>"},
+      {w:"sequence", pos:"n.", en:"A set of related events or actions that follow one another in a particular order.", zh:"一連串 / 順序", ex:"Industrialization set off a <b>sequence</b> of changes that fed on one another.", exZh:"工業化引發了一連串彼此相互推動的變化。", tb:"a <b>sequence</b> of increasing returns"},
+    ]},
+    { label:"Britain’s Knowledge Network · 英國的知識網絡", items:[
+      {w:"breakthroughs", pos:"n.", en:"Significant and dramatic developments or discoveries.", zh:"突破", ex:"Many of the era’s great technological <b>breakthroughs</b> first appeared in Britain.", exZh:"這個時代許多偉大的技術突破都最先出現在英國。", tb:"a set of technological <b>breakthroughs</b>"},
+      {w:"innovations", pos:"n.", en:"New methods, ideas, or products.", zh:"創新", ex:"Scientists and engineers worked together to turn ideas into practical <b>innovations</b>.", exZh:"科學家與工程師合作,把構想轉化為實用的創新。", tb:"<b>innovations</b> during the very beginning of the process of industrialization"},
+      {w:"originated", pos:"v.", en:"Having a specified beginning or starting point.", zh:"起源於", ex:"The steam engine and the textile machine both <b>originated</b> in Britain.", exZh:"蒸汽機與紡織機都起源於英國。"},
+      {w:"bottlenecks", pos:"n.", en:"Situations that cause delay in a process or system.", zh:"瓶頸", ex:"Engineers looked for <b>bottlenecks</b>, such as the high cost of weaving, and solved them.", exZh:"工程師會找出瓶頸,例如高昂的織布成本,然後加以解決。"},
+      {w:"acute", pos:"adj.", en:"Present or experienced to a severe or intense degree.", zh:"尖銳的 / 嚴峻的", ex:"The shortage of power in the mines was especially <b>acute</b>.", exZh:"礦坑裡動力不足的問題格外嚴峻。"},
+      {w:"porous demarcations", pos:"n.", en:"Boundaries that are easy to cross or “leak” through; not strictly separated.", zh:"模糊的界限", ex:"The <b>porous demarcations</b> between scientists and businessmen helped ideas spread quickly.", exZh:"科學家與商人之間模糊的界限,讓構想得以快速流通。"},
+    ]},
+    { label:"A Globalizing Economy · 全球化的經濟", items:[
+      {w:"primarily", pos:"adv.", en:"For the most part; mainly.", zh:"主要地", ex:"The cotton industry depended <b>primarily</b> on resources from other continents.", exZh:"棉紡織業主要仰賴來自其他大陸的資源。"},
+      {w:"marginal", pos:"adj.", en:"Minor and not central; of secondary importance.", zh:"邊緣的 / 微小的", ex:"In global terms, Britain’s own raw materials were only <b>marginal</b>.", exZh:"就全球而言,英國本身的原料只佔極小的比重。"},
+      {w:"stimulus", pos:"n.", en:"Something that rouses activity or energy in something.", zh:"刺激 / 激勵因素", ex:"Competition with India acted as a powerful <b>stimulus</b> for the British textile industry.", exZh:"與印度的競爭,成為英國紡織業強大的刺激。", tb:"An important <b>stimulus</b> behind its expansion"},
+      {w:"outperform", pos:"v.", en:"To perform better than a competitor.", zh:"勝過 / 超越", ex:"Britain was determined to <b>outperform</b> India, the traditional leader in textiles.", exZh:"英國一心想要勝過紡織業的傳統領導者印度。"},
+      {w:"textile", pos:"n.", en:"A type of cloth or woven fabric.", zh:"紡織品 / 布料", ex:"Britain’s <b>textile</b> industry relied on cotton imported from other continents.", exZh:"英國的紡織業仰賴從其他大陸進口的棉花。", tb:"bottlenecks in the supply of energy and in <b>textile</b> production"},
+      {w:"imported", pos:"adj.", en:"Brought into a country from abroad for sale.", zh:"進口的", ex:"Raw cotton had to be <b>imported</b> from the Americas.", exZh:"原棉必須從美洲進口。"},
+      {w:"global terms", pos:"phr.", en:"Looking at a situation in the context of the whole world.", zh:"全球視角", ex:"In <b>global terms</b>, Britain’s success rested on labour and resources from abroad.", exZh:"從全球視角來看,英國的成功建立在來自海外的勞力與資源之上。"},
+      {w:"confined to", pos:"phr.", en:"Restricted in area or volume; kept within certain limits.", zh:"局限於", ex:"Industrialization was not <b>confined to</b> Europe for very long.", exZh:"工業化並沒有長久局限於歐洲。"},
+      {w:"in particular", pos:"phr.", en:"Especially; used to single out one individual or instance.", zh:"特別是 / 尤其是", ex:"Several Asian economies, <b>in particular</b> Japan, industrialized rapidly.", exZh:"好幾個亞洲經濟體,特別是日本,迅速完成了工業化。", tb:"<b>In particular</b>, Japan and the so-called Four Asian Tigers"},
+      {w:"Four Asian Tigers", pos:"n.", en:"The high-growth economies of Hong Kong, Singapore, South Korea, and Taiwan.", zh:"亞洲四小龍", ex:"The <b>Four Asian Tigers</b> grew at astonishing speed in the late twentieth century.", exZh:"亞洲四小龍在二十世紀後期以驚人的速度成長。"},
+      {w:"catch up", pos:"phr.", en:"To reach the same standard as someone or something ahead.", zh:"趕上 / 追平", ex:"Latecomer nations were able to <b>catch up</b> with the early industrial powers.", exZh:"後進國家得以趕上早期的工業強國。"},
+      {w:"taking off", pos:"phr.", en:"To begin to grow or develop rapidly (economic “lift-off”).", zh:"起飛", ex:"Today the economies of China and India are <b>taking off</b> on a massive scale.", exZh:"如今中國與印度的經濟正大規模地起飛。"},
+    ]},
+  ]
+},
+{
+  key:"u7a2", theme:"glass",
+  unit:"Unit 7 · Article 2",
+  title:"The History of Glass",
+  zhTitle:"玻璃的歷史",
+  intro:"從陶瓷釉的副產品,到楔形文字記載的古代工藝,再到羅馬高腳杯裡的奈米顆粒、浮法玻璃與顯微鏡──玻璃如何一路促進人類的觀察與進步。文末附「易混淆字與常見錯誤」整理。",
+  groups:[
+    { label:"Glass, Materials & Discovery · 玻璃、材料與發現", items:[
+      {w:"ubiquity", pos:"n.", en:"The fact that something seems to be everywhere at the same time; being very common.", zh:"普遍存在", ex:"The <b>ubiquity</b> of glass today makes it easy to forget how precious it once was.", exZh:"玻璃今日的普遍存在,讓人很容易忘記它曾經多麼珍貴。"},
+      {w:"abound", pos:"v.", en:"To exist in large numbers or amounts.", zh:"大量存在 / 充滿", ex:"Examples of early glassware <b>abound</b> in museums around the world.", exZh:"早期玻璃器皿的例子,在世界各地的博物館裡大量存在。"},
+      {w:"substance", pos:"n.", en:"A type of solid, liquid, or gas that has particular qualities.", zh:"物質", ex:"Glass is a remarkable <b>substance</b> that is both solid and transparent.", exZh:"玻璃是一種既是固體又透明的奇妙物質。", tb:"shaped the world more than any other <b>substance</b>"},
+      {w:"offshoot", pos:"n.", en:"Something that develops from something else; a byproduct.", zh:"衍生物 / 分支", ex:"Glassmaking began as an <b>offshoot</b> of ceramic-glaze production.", exZh:"玻璃製造最初是陶瓷釉生產的一個衍生物。"},
+      {w:"ceramic-glaze", pos:"n.", en:"A liquid mixture applied to pottery that becomes a glassy coating after heating.", zh:"陶瓷釉", ex:"A <b>ceramic-glaze</b> forms a glassy coating on pottery after it is heated.", exZh:"陶瓷釉在加熱後,會在陶器表面形成一層玻璃般的塗層。"},
+      {w:"consist", pos:"v.", en:"To be made up of various parts. Always active: “consists of.”", zh:"由⋯組成", ex:"Ordinary glass <b>consists</b> mainly of sand, soda, and lime.", exZh:"普通玻璃主要由沙、純鹼與石灰組成。"},
+      {w:"vessel", pos:"n.", en:"A container such as a vase or bowl; also a large boat or ship.", zh:"容器 / 船隻", ex:"Ancient craftsmen shaped molten glass into a <b>vessel</b> for storing oil or wine.", exZh:"古代工匠把熔化的玻璃塑造成容器,用來盛裝油或酒。"},
+      {w:"unearth", pos:"v.", en:"To find something in the ground by digging; to discover the hidden.", zh:"發掘 / 發現", ex:"Archaeologists often <b>unearth</b> glass beads at very old burial sites.", exZh:"考古學家經常在非常古老的墓址發掘出玻璃珠。"},
+      {w:"cuneiform", pos:"n.", en:"An ancient system of writing used in Persia and Assyria, on clay tablets.", zh:"楔形文字", ex:"Some glass recipes were written in <b>cuneiform</b> on ancient clay tablets.", exZh:"有些玻璃配方是用楔形文字寫在古代的泥板上的。"},
+      {w:"cryptic", pos:"adj.", en:"Mysterious; having a hidden meaning that is difficult to understand.", zh:"神秘的 / 晦澀難懂的", ex:"The instructions were deliberately <b>cryptic</b> to protect the maker’s secrets.", exZh:"那些說明被刻意寫得晦澀難懂,以保護製作者的祕密。"},
+      {w:"conceal", pos:"v.", en:"To hide something or someone, such as protecting trade secrets.", zh:"隱藏 / 掩蓋", ex:"Workshops tried to <b>conceal</b> their methods from rival glassmakers.", exZh:"各家工坊都試圖向競爭對手隱藏自己的方法。", tb:"cryptic language meant to <b>conceal</b> trade secrets"},
+      {w:"by the dawn of", pos:"phr.", en:"At the beginning or early stages of a specific time period.", zh:"在⋯初期", ex:"<b>By the dawn of</b> the Roman era, glass was being produced across the empire.", exZh:"到了羅馬時代初期,玻璃已在整個帝國各地生產。"},
+      {w:"recount", pos:"v.", en:"To tell a story or describe a series of events in detail.", zh:"敘述 / 描述", ex:"Ancient texts <b>recount</b> how glass was first discovered by accident.", exZh:"古代文獻敘述了玻璃最早是如何被偶然發現的。"},
+      {w:"allegedly", pos:"adv.", en:"Stated as a fact but without giving proof.", zh:"據稱 / 依其申述", ex:"One craftsman <b>allegedly</b> invented unbreakable glass, though the story may be a legend.", exZh:"據稱有位工匠發明了打不破的玻璃,不過這故事可能只是傳說。", tb:"a piece of <b>allegedly</b> unbreakable glass"},
+      {w:"behead", pos:"v.", en:"To cut off someone’s head, usually as a form of punishment.", zh:"斬首 / 砍頭", ex:"According to the tale, the emperor had the inventor <b>beheaded</b> to keep the secret.", exZh:"根據傳說,皇帝把那位發明者斬首,以保住這個祕密。"},
+      {w:"disrupt", pos:"v.", en:"To make it difficult for something to continue in the normal way.", zh:"中斷 / 擾亂", ex:"A single new technique could <b>disrupt</b> an entire industry overnight.", exZh:"單單一項新技術,就可能在一夜之間擾亂整個產業。", tb:"would have <b>disrupted</b> Rome’s important glass industry"},
+    ]},
+    { label:"From Goblets to Microscopes · 從高腳杯到顯微鏡", items:[
+      {w:"the first of its kind", pos:"phr.", en:"The very first example or instance of something to ever exist.", zh:"首創 / 同類中的第一個", ex:"The Lycurgus cup was <b>the first of its kind</b>, glowing differently as light passed through it.", exZh:"萊克格斯杯是同類中的第一個,光線穿過時會呈現不同的顏色。"},
+      {w:"ornamental", pos:"adj.", en:"Valued primarily for color and decoration rather than utility.", zh:"裝飾性的", ex:"Early coloured glass was purely <b>ornamental</b> rather than practical.", exZh:"早期的彩色玻璃純粹是裝飾性的,而非實用。", tb:"valued primarily for its color and <b>ornamental</b> properties"},
+      {w:"goblet", pos:"n.", en:"A drinking glass with a foot and a stem, like the Roman Lycurgus cup.", zh:"高腳杯", ex:"The Romans drank from a delicate glass <b>goblet</b> with a slender stem.", exZh:"羅馬人用一只杯腳細長的精緻玻璃高腳杯飲酒。"},
+      {w:"presence", pos:"n.", en:"The state or fact of being in a place.", zh:"存在", ex:"The <b>presence</b> of tiny gold particles gives the cup its unusual colour.", exZh:"微小金顆粒的存在,賦予了這只杯子不尋常的色彩。", tb:"the <b>presence</b> of silver and gold nanoparticles"},
+      {w:"nanoparticles", pos:"n.", en:"Extremely tiny particles of matter that give special optical or color properties.", zh:"奈米顆粒", ex:"Silver and gold <b>nanoparticles</b> make the ancient glass shimmer with shifting hues.", exZh:"銀與金的奈米顆粒,讓這件古玻璃閃爍著變幻的色澤。"},
+      {w:"down the road", pos:"phr.", en:"In the future or further ahead in time.", zh:"在將來 / 未來", ex:"That discovery would prove useful for technology far <b>down the road</b>.", exZh:"那項發現,在未來會被證明對科技很有用。"},
+      {w:"tinted window", pos:"n.", en:"A window with color or film added to reduce light or heat passing through.", zh:"有色玻璃窗", ex:"A <b>tinted window</b> reduces the amount of heat and light entering a room.", exZh:"有色玻璃窗能減少進入室內的熱與光。"},
+      {w:"float-glass technique", pos:"n.", en:"Making flat panes of glass by floating them atop molten tin.", zh:"浮法玻璃技術", ex:"The <b>float-glass technique</b> produces perfectly flat panes by floating glass on molten tin.", exZh:"浮法玻璃技術藉由讓玻璃漂浮在熔融的錫上,製造出完全平整的玻璃板。"},
+      {w:"magnification", pos:"n.", en:"Making an object appear larger than it is — a property enabled by lenses.", zh:"放大", ex:"The lens offered enough <b>magnification</b> to reveal details invisible to the eye.", exZh:"這片鏡片提供足夠的放大倍率,能顯現肉眼看不見的細節。", tb:"glass allowed for <b>magnification</b>"},
+      {w:"leap forward", pos:"n.", en:"A significant advancement or breakthrough in a field.", zh:"飛躍 / 重大進展", ex:"The microscope marked a huge <b>leap forward</b> in science.", exZh:"顯微鏡標誌著科學上的一大飛躍。"},
+      {w:"microorganisms", pos:"n.", en:"Tiny living organisms, such as bacteria, invisible to the naked eye.", zh:"微生物", ex:"Through the lens, scientists saw <b>microorganisms</b> for the very first time.", exZh:"透過鏡片,科學家第一次看見了微生物。"},
+      {w:"texture", pos:"n.", en:"The feel, appearance, or consistency of a surface or substance.", zh:"質地 / 結構", ex:"Under the microscope, cork revealed a honeycomb-like <b>texture</b>.", exZh:"在顯微鏡下,軟木呈現出蜂巢般的結構。", tb:"the <b>texture</b> of sponges and tiny creatures like fleas"},
+      {w:"coin", pos:"v.", en:"To invent a new word or phrase, as Robert Hooke did with “cell.”", zh:"創造新詞", ex:"Robert Hooke went on to <b>coin</b> the word “cell.”", exZh:"羅伯特・虎克後來創造了「cell（細胞）」這個詞。"},
+      {w:"cell", pos:"n.", en:"A small room (esp. in a monastery or prison); also a biological cell.", zh:"小房間 / 細胞", ex:"He compared each tiny chamber in the cork to a monk’s <b>cell</b>.", exZh:"他把軟木裡每一個小腔室,比作修道士的小房間。"},
+      {w:"hold sway", pos:"phr.", en:"To have power or a very strong influence.", zh:"有很大影響", ex:"For centuries, Venice continued to <b>hold sway</b> over the glass trade.", exZh:"好幾個世紀以來,威尼斯一直主宰著玻璃貿易。"},
+      {w:"wane", pos:"v.", en:"To become weaker in strength or influence.", zh:"衰減 / 減弱", ex:"As rivals improved, Venice’s dominance began to <b>wane</b>.", exZh:"隨著對手進步,威尼斯的優勢開始衰減。"},
+      {w:"fashion", pos:"v.", en:"To make something using your hands.", zh:"手工製作", ex:"Skilled artisans could <b>fashion</b> molten glass into beautiful shapes by hand.", exZh:"技藝高超的工匠,能用雙手把熔化的玻璃手工製成美麗的形狀。"},
+      {w:"facilitated", pos:"v.", en:"Made an action or process possible or easier; aided human progress.", zh:"促進 / 使便利", ex:"Better lenses <b>facilitated</b> rapid progress in astronomy and biology.", exZh:"更好的鏡片促進了天文學與生物學的快速進展。", tb:"has <b>facilitated</b> so much human activity and progress"},
+      {w:"lens", pos:"n.", en:"A curved piece of glass that bends light to magnify or focus an image (plural: lenses).", zh:"鏡片 / 透鏡", ex:"A polished glass <b>lens</b> let people see things far too small for the naked eye.", exZh:"打磨過的玻璃鏡片,讓人能看見肉眼根本看不到的微小事物。", tb:"These <b>lenses</b> would enable humans to see unfathomable things"},
+      {w:"prior to", pos:"phr.", en:"Before a particular time or event (formal; use “before” in casual writing).", zh:"在……之前", ex:"<b>Prior to</b> glass mirrors, people had no clear way to see their own faces.", exZh:"在玻璃鏡子出現之前,人們沒有清楚的方法看見自己的臉。", tb:"<b>Prior to</b> this, mirrors consisted of polished metal or obsidian"},
+      {w:"retain", pos:"v.", en:"To keep or continue to have something (compare: obtain = to get something new).", zh:"保留 / 保有", ex:"For centuries, glass <b>retained</b> an air of mystery and magic.", exZh:"好幾個世紀以來,玻璃一直保有一種神祕與魔力的氣息。", tb:"Glass <b>retained</b> a magical air."},
+    ]},
+  ]
+},
+{
+  key:"u8a1", theme:"vital",
+  unit:"Unit 8 · Article 1",
+  title:"Boost Your Energy & Combat Fatigue",
+  zhTitle:"對抗疲勞、提升活力",
+  intro:"當你長期感到耗竭、慢性疲勞時,可以從五個面向著手:飲食、補水、輕度運動、瑜伽與冥想、學會分派任務,以及別小看睡眠。以下依文章段落整理各區單字。",
+  groups:[
+    { label:"Introduction · 引言", items:[
+      {w:"take advantage of", pos:"v. phr.", en:"To make good use of an opportunity or resource.", zh:"利用 / 善用", ex:"You can <b>take advantage of</b> a short walk to recharge during a busy day.", exZh:"你可以善用一段短短的散步,在忙碌的一天中為自己充電。"},
+      {w:"wish", pos:"v.", en:"To feel or express a strong desire or hope for something.", zh:"希望 / 渴望", ex:"Many people <b>wish</b> they had more energy to get through the afternoon.", exZh:"許多人都希望自己有更多精力撐過下午。"},
+      {w:"be / feel depleted of", pos:"adj. phr.", en:"Completely used up or reduced so there is not enough left.", zh:"耗盡 / 枯竭", ex:"After a long shift, she felt completely <b>depleted of</b> energy.", exZh:"上完長班後,她覺得精力完全耗盡。"},
+      {w:"chronic", pos:"adj.", en:"Continuing for a long time or constantly recurring, esp. illness.", zh:"慢性的 / 長期的", ex:"<b>Chronic</b> fatigue can last for months and affect everyday life.", exZh:"慢性疲勞可能持續好幾個月,影響日常生活。", tb:"living with a <b>chronic</b> condition"},
+      {w:"fatigue", pos:"n.", en:"A state of extreme physical or mental tiredness from effort or illness.", zh:"疲勞 / 疲累", ex:"Skipping meals often leads to <b>fatigue</b> and poor concentration.", exZh:"不吃正餐常會導致疲勞與注意力不集中。", tb:"dealing with <b>fatigue</b> caused by a chronic condition"},
+      {w:"day-to-day", pos:"adj.", en:"Happening every day as a regular part of your life or work.", zh:"日常的 / 每天的", ex:"Good habits can boost your energy for <b>day-to-day</b> tasks.", exZh:"良好的習慣能提升你應付日常事務的精力。"},
+    ]},
+    { label:"§1 Pay Attention to Diet · 注意飲食", items:[
+      {w:"integrate (with)", pos:"v.", en:"To combine one thing with another so they become a whole.", zh:"整合 / 合併", ex:"Try to <b>integrate</b> more fruit and vegetables into your daily meals.", exZh:"試著把更多蔬果整合進你每天的飲食裡。"},
+      {w:"nutritious", pos:"adj.", en:"Providing those substances necessary for health and growth.", zh:"有營養的", ex:"A <b>nutritious</b> breakfast gives you steady energy all morning.", exZh:"有營養的早餐能讓你整個上午都有穩定的精力。"},
+      {w:"derive from", pos:"phr. v.", en:"To get or obtain something (like energy) from a specific source.", zh:"源自於 / 從⋯中獲取", ex:"Most of our daily energy is <b>derived from</b> the food we eat.", exZh:"我們每天大部分的精力,都源自於所吃的食物。", tb:"the energy that we can <b>derive from</b> foods"},
+      {w:"calorie", pos:"n.", en:"A unit used to measure the amount of energy that food provides.", zh:"卡路里", ex:"A single banana provides about a hundred <b>calories</b> of quick energy.", exZh:"一根香蕉約可提供一百卡路里的快速能量。", tb:"If we don’t consume enough <b>calories</b>"},
+      {w:"sluggish", pos:"adj.", en:"Moving, acting, or responding more slowly than normal; lacking energy.", zh:"遲緩的 / 沒精神的", ex:"Eating too much sugar can leave you feeling <b>sluggish</b>.", exZh:"糖吃太多會讓你覺得遲緩、沒精神。", tb:"we may end up feeling <b>sluggish</b>"},
+      {w:"advise", pos:"v.", en:"To offer suggestions or recommendations about the best course of action.", zh:"建議 / 勸告", ex:"Doctors <b>advise</b> eating regular, balanced meals to stay energetic.", exZh:"醫師建議規律地吃均衡的餐點,以保持活力。"},
+    ]},
+    { label:"§2 Hydration & Drinks · 補水與飲品", items:[
+      {w:"hydrated", pos:"adj.", en:"Having absorbed enough water to keep the body functioning properly.", zh:"補充水分的", ex:"Staying <b>hydrated</b> helps both your body and your brain work properly.", exZh:"保持補充水分,有助於身體與大腦正常運作。", tb:"make sure you stay <b>hydrated</b>"},
+      {w:"dehydration", pos:"n.", en:"A harmful condition caused by a lack of water, often causing fatigue.", zh:"脫水", ex:"Even mild <b>dehydration</b> can cause tiredness and headaches.", exZh:"就算只是輕微脫水,也可能造成疲倦與頭痛。"},
+      {w:"alleviate", pos:"v.", en:"To make something, such as pain or fatigue, less severe or easier to bear.", zh:"減輕 / 緩和", ex:"Drinking water can <b>alleviate</b> the fatigue caused by dehydration.", exZh:"喝水可以減輕因脫水而引起的疲勞。", tb:"could help <b>alleviate</b> the feeling of tiredness"},
+      {w:"go-to solution", pos:"n. phr.", en:"The first choice for help or for solving a specific problem.", zh:"首選方案", ex:"Coffee is many people’s <b>go-to solution</b> when they feel sleepy.", exZh:"想睡的時候,咖啡是許多人的首選方案。"},
+      {w:"alert", pos:"adj.", en:"Quick to notice unusual or potentially difficult circumstances.", zh:"警覺的 / 清醒的", ex:"A little caffeine can help you feel more <b>alert</b> in the morning.", exZh:"一點點咖啡因,能幫助你在早晨更為清醒。"},
+      {w:"tolerance", pos:"n.", en:"The ability to endure a substance (like caffeine) without being affected.", zh:"耐受力", ex:"Over time, your body builds up a <b>tolerance</b> to caffeine.", exZh:"久而久之,你的身體會對咖啡因產生耐受力。"},
+      {w:"concentration", pos:"n.", en:"The action or power of focusing one’s attention or mental effort.", zh:"專注力", ex:"A good night’s sleep improves both memory and <b>concentration</b>.", exZh:"睡好一覺能同時改善記憶力與專注力。"},
+    ]},
+    { label:"§3 Do Some Light Exercise · 做點輕度運動", items:[
+      {w:"revitalize", pos:"v.", en:"To imbue something with new life and vitality; to refresh.", zh:"使恢復生機 / 使新生", ex:"A short walk outdoors can <b>revitalize</b> both body and mind.", exZh:"到戶外短短散個步,就能讓身心恢復生機。"},
+      {w:"engage in", pos:"v. phr.", en:"To take part in or participate in a particular activity.", zh:"從事 / 參加", ex:"Try to <b>engage in</b> some light exercise every day.", exZh:"試著每天從事一些輕度運動。"},
+      {w:"exhaustion", pos:"n.", en:"A state of extreme physical or mental tiredness.", zh:"筋疲力竭", ex:"Pushing yourself too hard can lead to complete <b>exhaustion</b>.", exZh:"把自己逼得太緊,可能導致徹底的筋疲力竭。"},
+    ]},
+    { label:"§4 Yoga & Meditation · 瑜伽與冥想", items:[
+      {w:"meditation", pos:"n.", en:"The practice of focusing one’s mind to achieve mental clarity and calm.", zh:"冥想", ex:"A few minutes of <b>meditation</b> each morning can calm a busy mind.", exZh:"每天早上幾分鐘的冥想,能讓忙亂的心安定下來。", tb:"Practicing yoga and <b>meditation</b> might also help"},
+      {w:"immune system", pos:"n.", en:"The biological structures and processes that protect the body against disease.", zh:"免疫系統", ex:"Regular rest strengthens the body’s <b>immune system</b>.", exZh:"規律的休息能強化身體的免疫系統。", tb:"seem to have better <b>immune systems</b>"},
+      {w:"resilience", pos:"n.", en:"The capacity to recover quickly from difficulties or stress.", zh:"韌性 / 恢復力", ex:"Meditation can build mental <b>resilience</b> against everyday stress.", exZh:"冥想能培養面對日常壓力的心理韌性。", tb:"to have developed <b>resilience</b> in the face of stress"},
+      {w:"executive function", pos:"n.", en:"Mental processes that enable us to plan, focus, and manage multiple tasks.", zh:"執行功能", ex:"Sleep is essential for <b>executive function</b>, such as planning and focus.", exZh:"睡眠對執行功能至關重要,例如規劃與專注。"},
+    ]},
+    { label:"§5 Learn to Delegate Tasks · 學會分派任務", items:[
+      {w:"from time to time", pos:"adv. phr.", en:"Occasionally; sometimes but not regularly or continuously.", zh:"偶爾 / 有時", ex:"It is perfectly normal to feel tired <b>from time to time</b>.", exZh:"偶爾感到疲倦,是再正常不過的事。"},
+      {w:"burnout", pos:"n.", en:"A state of emotional, physical, and mental exhaustion from excessive stress.", zh:"倦怠 / 過勞", ex:"Taking on too much work can eventually cause <b>burnout</b>.", exZh:"攬下太多工作,最終可能導致過勞。"},
+      {w:"conducive", pos:"adj.", en:"Providing the right conditions for something to happen or exist.", zh:"有助於⋯的", ex:"A quiet, tidy room is <b>conducive</b> to deep, restful sleep.", exZh:"安靜整潔的房間,有助於深沉而安穩的睡眠。", tb:"not at all <b>conducive</b> to productivity and happiness"},
+      {w:"well-being", pos:"n.", en:"The state of being comfortable, healthy, or happy.", zh:"安康 / 幸福", ex:"Learning to delegate tasks protects your long-term <b>well-being</b>.", exZh:"學會把任務分派出去,能守護你長遠的身心安康。"},
+    ]},
+    { label:"§6 Don’t Underestimate Sleep · 別小看睡眠", items:[
+      {w:"interfere (with)", pos:"v.", en:"To prevent a process from continuing or being done properly.", zh:"干涉 / 干擾", ex:"Looking at screens late at night can <b>interfere with</b> your sleep.", exZh:"深夜盯著螢幕看,會干擾你的睡眠。"},
+      {w:"depletion", pos:"n.", en:"The reduction or exhaustion of a resource or energy.", zh:"消耗 / 枯竭", ex:"Poor sleep leads to a steady <b>depletion</b> of your energy.", exZh:"睡眠不足會導致精力持續地消耗。", tb:"avoid energy <b>depletion</b>"},
+    ]},
+  ]
+},
+{
+  key:"u8a2", theme:"frost",
+  unit:"Unit 8 · Article 2",
+  title:"Why You Feel More Tired in Winter",
+  zhTitle:"冬天為何讓人更疲倦",
+  intro:"冬天日照變短,身體分泌更多褪黑激素,加上維生素 D 普遍不足,讓人特別容易疲倦。這篇整理出對抗冬季倦怠的關鍵字,從成因到飲食、運動與光照療法。",
+  groups:[
+    { label:"Why Winter Tires Us · 為何冬天讓人疲倦", items:[
+      {w:"hibernate", pos:"v.", en:"To spend the winter in a dormant, sleep-like state; (informally) to stay inactive indoors.", zh:"冬眠 / 窩著不動", ex:"When the cold months hit, many of us feel the urge to <b>hibernate</b> indoors.", exZh:"寒冷的月份一到,我們許多人都會有種想窩在室內冬眠的衝動。", tb:"many of us feel the need to <b>hibernate</b>"},
+      {w:"dreary", pos:"adj.", en:"Dull, gloomy, and depressing; lacking brightness or cheer.", zh:"陰沉的 / 沉悶的", ex:"The short, <b>dreary</b> days of winter can leave people feeling low on energy.", exZh:"冬天那些短暫又陰沉的日子,會讓人覺得精力不足。", tb:"during the cold, <b>dreary</b> months"},
+      {w:"deficiency", pos:"n.", en:"A lack or shortage of something, especially a nutrient the body needs.", zh:"缺乏 / 不足", ex:"A vitamin D <b>deficiency</b> can make you feel tired, even after exercise.", exZh:"維生素 D 缺乏會讓你即使運動過後仍感到疲倦。", tb:"Vitamin D <b>deficiency</b> is rampant in our society"},
+      {w:"rampant", pos:"adj.", en:"Spreading widely and rapidly, and difficult to control.", zh:"猖獗的 / 普遍蔓延的", ex:"Vitamin D deficiency is surprisingly <b>rampant</b>, even in sunny places.", exZh:"維生素 D 不足出乎意料地普遍,連在陽光充足的地方也是如此。", tb:"Vitamin D deficiency is <b>rampant</b> in our society"},
+      {w:"inflammation", pos:"n.", en:"A condition in which part of the body becomes red, swollen, hot, and often painful.", zh:"發炎 / 炎症", ex:"Vitamin D plays a role in bone health and the reduction of <b>inflammation</b>.", exZh:"維生素 D 在骨骼健康與減少發炎方面都扮演著角色。", tb:"reduction of <b>inflammation</b>"},
+    ]},
+    { label:"Vitamin D & Fighting Fatigue · 維生素 D 與對抗疲勞", items:[
+      {w:"optimal", pos:"adj.", en:"Best or most favorable; producing the best possible result.", zh:"最佳的 / 最理想的", ex:"Athletes with <b>optimal</b> vitamin D levels tend to recover faster.", exZh:"維生素 D 處於最佳水準的運動員,通常恢復得比較快。", tb:"<b>optimal</b> serum vitamin D concentrations"},
+      {w:"sedentary", pos:"adj.", en:"Involving much sitting and little physical activity.", zh:"久坐的 / 缺乏運動的", ex:"Even <b>sedentary</b> adults felt more energetic after a little light exercise.", exZh:"即使是久坐的成年人,在做了一點輕度運動後也覺得更有精神。", tb:"<b>sedentary</b> adults who engaged in as little as 20 minutes"},
+      {w:"nutrient", pos:"n.", en:"A substance that living things need to grow and stay healthy.", zh:"營養素 / 養分", ex:"In winter, your body really craves a wide range of <b>nutrients</b>.", exZh:"到了冬天,你的身體會非常渴望各式各樣的營養素。", tb:"your body really craves its <b>nutrients</b>"},
+      {w:"supplement", pos:"n.", en:"Something taken in addition to one’s diet, such as a vitamin pill.", zh:"補充劑 / 營養補給品", ex:"If you can’t get enough sunlight, a vitamin D <b>supplement</b> can help.", exZh:"如果你曬不到足夠的陽光,維生素 D 補充劑會有幫助。", tb:"in the form of a <b>supplement</b>"},
+      {w:"fortified", pos:"adj.", en:"(Of food) strengthened by adding extra vitamins or minerals.", zh:"(食品)強化的 / 添加營養素的", ex:"<b>Fortified</b> foods such as cereals and milk can boost your vitamin D.", exZh:"穀片與牛奶等強化食品,可以補充你的維生素 D。", tb:"<b>fortified</b> products like cereals and milk"},
+      {w:"it is possible to", pos:"phr.", en:"A phrase used to say that something can be done.", zh:"是可以做到的 / 有可能……", ex:"<b>It is possible to</b> get some vitamin D from your diet as well.", exZh:"從飲食中攝取一些維生素 D 也是可以做到的。", tb:"<b>It is also possible to</b> get vitamin D from your diet"},
+      {w:"there are a number of", pos:"phr.", en:"A phrase meaning that several of something exist.", zh:"有許多…… / 有若干……", ex:"<b>There are a number of</b> simple steps you can take to fight winter fatigue.", exZh:"有許多簡單的方法可以用來對抗冬季疲勞。", tb:"<b>There are a number of</b> simple steps you can take"},
+    ]},
+  ]
+}
+];
+
+/* Common pitfalls (Unit 7 Article 2) */
+const PITFALLS = [
+  { t:"Allegedly", d:"意為「尚未證實」。若事實已被證明,就不該用。",
+    ex:[ {k:"✗", c:"…the killer, who allegedly confessed on video.", muted:true},
+         {k:"✓", c:"The suspect allegedly stole the car before fleeing."} ] },
+  { t:"Prior to vs. Before", d:"日常書寫用 before 即可;prior to 顯得僵硬,多用於法律 / 正式語境。",
+    ex:[ {k:"✗", c:"Prior to going to bed, I brushed my teeth.", muted:true},
+         {k:"✓", c:"The patient had no issues prior to the surgery."} ] },
+  { t:"Lens / Lenses", d:"單數是 lens(不是 lense),複數才是 lenses。",
+    ex:[ {k:"✗", c:"I need a new lense for my camera.", muted:true},
+         {k:"✓", c:"I need a new lens for my camera."} ] },
+  { t:"Facilitate 的贅詞", d:"facilitate 本身已含「使容易」,不要再加 help / make easier。",
+    ex:[ {k:"✗", c:"This software will help facilitate the process.", muted:true},
+         {k:"✓", c:"This software will facilitate the process."} ] },
+  { t:"Substance vs. Substantial", d:"表「大量 / 顯著」要用形容詞 substantial,而非名詞 substance。",
+    ex:[ {k:"✗", c:"We made a substance amount of progress.", muted:true},
+         {k:"✓", c:"We made a substantial amount of progress."} ] },
+  { t:"Disrupt vs. Interrupt", d:"disrupt 是打亂整個系統;interrupt 是打斷時間 / 說話。",
+    ex:[ {k:"✗", c:"Please don’t disrupt me while I am speaking.", muted:true},
+         {k:"✓", c:"The protest managed to disrupt railway services."} ] },
+  { t:"Ornamental", d:"只作裝飾、無實際功能。承重的柱子不能叫 ornamental。",
+    ex:[ {k:"✗", c:"The structural pillars are ornamental.", muted:true},
+         {k:"✓", c:"The carving is purely ornamental."} ] },
+  { t:"Presence vs. Presents", d:"與 presents(禮物)同音易混。「出席」要用 presence。",
+    ex:[ {k:"✗", c:"Your presents is requested at the meeting.", muted:true},
+         {k:"✓", c:"Your presence is requested at the meeting."} ] },
+  { t:"Retain vs. Obtain", d:"retain 是保留已擁有的;obtain 才是取得新的。",
+    ex:[ {k:"✗", c:"I need to retain a visa before traveling.", muted:true},
+         {k:"✓", c:"The company managed to retain its top clients."} ] },
+];
+
+/* ===================== RENDER ===================== */
+const sectionsEl = document.getElementById('sections');
+const navEl = document.getElementById('navInner');
+const tocEl = document.getElementById('toc');
+let allCards = [];
+let total = 0;
+
+function cardHTML(it, theme){
+  const tb = it.tb ? `<div class="tb"><span class="tb-tag">課本</span><span class="tb-q">“${it.tb}”</span></div>` : '';
+  return `<div class="card ${theme}">
+    <div class="top"><span class="w">${it.w}</span><span class="pos">${it.pos}</span></div>
+    <div class="en">${it.en}</div>
+    ${tb}
+    <div class="eg"><span class="eg-tag">e.g.</span><span class="eg-txt">${it.ex||''}</span><span class="eg-zh">${it.exZh||''}</span></div>
+    <div class="zh"><span class="mark">中</span><span>${it.zh}</span></div>
+  </div>`;
+}
+
+DATA.forEach(unit=>{
+  let unitCount = unit.groups.reduce((s,g)=>s+g.items.length,0);
+  total += unitCount;
+
+  // nav jump
+  navEl.insertAdjacentHTML('beforeend',
+    `<a class="jump" data-target="${unit.key}" role="link" tabindex="0"><span class="dot" style="background:var(--${unit.theme})"></span>${unit.unit.replace('Unit ','U')}<span class="ct">${unitCount}</span></a>`);
+
+  // toc card
+  tocEl.insertAdjacentHTML('beforeend',
+    `<a class="${unit.theme}" data-target="${unit.key}" role="link" tabindex="0">
+       <div class="tag">${unit.unit}</div>
+       <div class="nm">${unit.title}</div>
+       <div class="zhname">${unit.zhTitle}</div>
+       <div class="cnt"><b>${unitCount}</b> 個單字 / 片語</div>
+     </a>`);
+
+  // section
+  let groupsHTML = unit.groups.map(g=>{
+    let cards = g.items.map(it=>cardHTML(it, unit.theme)).join('');
+    return `<div class="group reveal">
+        <div class="group-label"><span class="gn">${g.label}</span><span class="line"></span><span class="gc">${g.items.length}</span></div>
+        <div class="grid">${cards}</div>
+      </div>`;
+  }).join('');
+
+  let pitfallsHTML = '';
+  if(unit.key === 'u7a2'){
+    let pits = PITFALLS.map(p=>{
+      let exs = p.ex.map(e=>{
+        let cls = e.k==='✗' ? 'bad' : 'good';
+        let sm = e.muted ? ' muted' : '';
+        return `<div class="ex ${cls}"><span class="lab">${e.k}</span><span class="sent${sm}">${e.c}</span></div>`;
+      }).join('');
+      return `<div class="pit"><div class="pt">${p.t}</div><div class="pd">${p.d}</div>${exs}</div>`;
+    }).join('');
+    pitfallsHTML = `<div class="pitfalls reveal">
+        <div class="ph"><span class="badge">Usage Notes</span></div>
+        <h3>易混淆字 &amp; 常見錯誤</h3>
+        <p class="psub">這些字單看定義不難,真正的考點是「用錯場合」。下面用 ✗ 錯誤 / ✓ 正確 對照,幫你避開最常見的陷阱。</p>
+        <div class="pit-grid">${pits}</div>
+        <div class="checklist">📝 拼字小提醒:<b>conceal</b> 別寫成 conseal;<b>magnification</b>(放大)別跟 magnitude(規模)搞混;<b>texture</b> 指實體觸感與表面,不用來形容味道或抽象概念。</div>
+      </div>`;
+  }
+
+  sectionsEl.insertAdjacentHTML('beforeend',
+    `<section class="unit" id="${unit.key}">
+       <div class="unit-head">
+         <div class="left">
+           <div class="unit-eyebrow" style="color:var(--${unit.theme})"><span class="dot" style="background:var(--${unit.theme})"></span>${unit.unit}</div>
+           <h2>${unit.title}<span class="zhname">${unit.zhTitle}</span></h2>
+         </div>
+         <div class="ctbadge"><b>${unitCount}</b> entries</div>
+       </div>
+       <p class="unit-intro">${unit.intro}</p>
+       ${groupsHTML}
+       ${pitfallsHTML}
+     </section>`);
+});
+
+document.getElementById('totalCount').textContent = total;
+
+/* build search index */
+allCards = [...document.querySelectorAll('.card')].map(el=>{
+  const w = el.querySelector('.w').textContent;
+  const pos = el.querySelector('.pos').textContent;
+  const en = el.querySelector('.en').textContent;
+  const zh = el.querySelector('.zh').textContent;
+  return {el, s:(w+' '+pos+' '+en+' '+zh).toLowerCase()};
+});
+
+/* ===================== SEARCH ===================== */
+const searchInput = document.getElementById('search');
+const emptyEl = document.getElementById('empty');
+
+function runSearch(q){
+  q = q.trim().toLowerCase();
+  let anyVisible = false;
+  allCards.forEach(c=>{
+    const show = !q || c.s.includes(q);
+    c.el.style.display = show ? '' : 'none';
+    if(show) anyVisible = true;
+  });
+  // hide empty groups & units
+  document.querySelectorAll('.group').forEach(g=>{
+    const vis = [...g.querySelectorAll('.card')].some(c=>c.style.display !== 'none');
+    g.style.display = vis ? '' : 'none';
+  });
+  document.querySelectorAll('section.unit').forEach(sec=>{
+    const vis = [...sec.querySelectorAll('.group')].some(g=>g.style.display !== 'none');
+    const pf = sec.querySelector('.pitfalls');
+    if(pf) pf.style.display = q ? 'none' : '';
+    sec.style.display = (vis || (!q && pf)) ? '' : 'none';
+  });
+  emptyEl.classList.toggle('show', !anyVisible);
+}
+searchInput.addEventListener('input', e=>runSearch(e.target.value));
+
+/* "/" focuses search */
+document.addEventListener('keydown', e=>{
+  if(e.key === '/' && document.activeElement !== searchInput){
+    e.preventDefault(); searchInput.focus();
+  }
+  if(e.key === 'Escape' && document.activeElement === searchInput){
+    searchInput.value=''; runSearch(''); searchInput.blur();
+  }
+});
+
+/* ===================== TEST MODE ===================== */
+const testToggle = document.getElementById('testToggle');
+function toggleTest(){
+  const on = document.body.classList.toggle('test-mode');
+  testToggle.setAttribute('aria-checked', on);
+  if(!on) document.querySelectorAll('.card.revealed').forEach(c=>c.classList.remove('revealed'));
+}
+testToggle.addEventListener('click', toggleTest);
+testToggle.addEventListener('keydown', e=>{
+  if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleTest(); }
+});
+/* click a card to peek (only meaningful in test mode) */
+document.addEventListener('click', e=>{
+  if(!document.body.classList.contains('test-mode')) return;
+  const card = e.target.closest('.card');
+  if(card) card.classList.toggle('revealed');
+});
+
+/* ===================== JUMP NAV (smooth scroll, no hash links) ===================== */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function jumpTo(id){
+  const t = document.getElementById(id);
+  if(t) t.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+}
+document.querySelectorAll('[data-target]').forEach(el=>{
+  el.addEventListener('click', ()=>jumpTo(el.getAttribute('data-target')));
+  el.addEventListener('keydown', e=>{
+    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); jumpTo(el.getAttribute('data-target')); }
+  });
+});
+
+/* ===================== REVEAL ON SCROLL ===================== */
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
